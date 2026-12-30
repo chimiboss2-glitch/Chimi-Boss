@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Hair — Perruques 100% Naturelles | Douala</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFF9F5',
+            magenta: {
+              50: '#FDF2F7',
+              100: '#FCE4EF',
+              200: '#F9C2DA',
+              500: '#EC407A',
+              600: '#D81B60',
+              700: '#B0124B',
+            },
+            gold: {
+              300: '#F9DC6D',
+              400: '#F3C623',
+              500: '#D4AF37',
+              600: '#B28E20',
+            },
+            plum: {
+              800: '#6B1744',
+              900: '#4A0E2E',
+              950: '#2A0619',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFF9F5;
+      color: #4A0E2E;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .grad-magenta {
+      background: linear-gradient(135deg, #D81B60 0%, #EC407A 100%);
+    }
+    .grad-luxury {
+      background: linear-gradient(135deg, #4A0E2E 0%, #D81B60 65%, #D4AF37 100%);
+    }
+    .text-gold-grad {
+      background: linear-gradient(135deg, #F3C623 0%, #F9DC6D 50%, #D4AF37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 26s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .float-wa {
+      animation: gentleFloat 3s ease-in-out infinite;
+    }
+    .card-lift {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px -12px rgba(216, 27, 96, 0.22);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-magenta-200 selection:text-plum-950">
+
+  <!-- Bandeau supérieur défilant -->
+  <div class="grad-magenta text-white text-xs sm:text-sm font-medium py-2 overflow-hidden relative z-40">
+    <div class="marquee-track whitespace-nowrap">
+      <span class="mx-8"><i class="fa-solid fa-sparkles text-gold-300 mr-2"></i>Livraison Gratuite à Douala dès 50 000 FCFA &bull; Cheveux 100% Naturels &bull; Commande rapide sur WhatsApp +237 6 91 03 98 93</span>
+      <span class="mx-8"><i class="fa-solid fa-sparkles text-gold-300 mr-2"></i>Livraison Gratuite à Douala dès 50 000 FCFA &bull; Cheveux 100% Naturels &bull; Commande rapide sur WhatsApp +237 6 91 03 98 93</span>
+      <span class="mx-8"><i class="fa-solid fa-sparkles text-gold-300 mr-2"></i>Livraison Gratuite à Douala dès 50 000 FCFA &bull; Cheveux 100% Naturels &bull; Commande rapide sur WhatsApp +237 6 91 03 98 93</span>
+      <span class="mx-8"><i class="fa-solid fa-sparkles text-gold-300 mr-2"></i>Livraison Gratuite à Douala dès 50 000 FCFA &bull; Cheveux 100% Naturels &bull; Commande rapide sur WhatsApp +237 6 91 03 98 93</span>
+    </div>
+  </div>
+
+  <!-- Barre Admin active (visible uniquement après connexion) -->
+  <div id="adminBar" class="hidden bg-plum-950 text-white border-b border-gold-400/50 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 font-semibold">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>Mode Admin actif</span>
+        <span id="adminBarSaveStatus" class="text-gold-300 font-normal ml-1">Enregistré automatiquement</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="barManageSlotsBtn" type="button" class="px-3 py-1 rounded-full bg-gold-400 text-plum-950 font-bold hover:brightness-105 transition">
+          <i class="fa-solid fa-images mr-1"></i>Gérer les 20 Photos
+        </button>
+        <button id="barChangePassBtn" type="button" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold transition">
+          <i class="fa-solid fa-key mr-1"></i>Mot de passe
+        </button>
+        <button id="barLogoutBtn" type="button" class="px-3 py-1 rounded-full bg-magenta-600 hover:bg-magenta-700 text-white font-semibold transition">
+          <i class="fa-solid fa-right-from-bracket mr-1"></i>Se déconnecter
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- En-tête fixe (100% lecture seule pour les visiteurs) -->
+  <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-magenta-200/70 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full grad-luxury text-gold-300 font-serif font-bold text-lg flex items-center justify-center shadow">A</span>
+        <div class="leading-tight">
+          <span class="font-serif text-xl sm:text-2xl font-extrabold text-plum-900 block">Aura <span class="text-magenta-600">Hair</span></span>
+          <span class="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-gold-600 font-bold">Douala &bull; Cameroun</span>
+        </div>
+      </a>
+
+      <div class="flex-1 max-w-md mx-2">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-magenta-500 text-xs sm:text-sm"></i>
+          <input id="searchInput" type="search" placeholder="Rechercher un modèle, style..." class="w-full pl-9 sm:pl-10 pr-4 py-2 rounded-full bg-white border border-magenta-200 focus:border-magenta-600 focus:ring-2 focus:ring-magenta-100 outline-none text-xs sm:text-sm text-plum-900 placeholder:text-plum-900/40" />
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="headerLockBtn" type="button" aria-label="Connexion administrateur" title="Accès Administrateur" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-plum-900/50 hover:text-magenta-600 hover:bg-magenta-50 border border-transparent hover:border-magenta-200 transition">
+          <i id="headerLockIcon" class="fa-solid fa-lock text-sm"></i>
+        </button>
+        <button id="openCartBtn" type="button" class="flex items-center gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full grad-magenta text-white font-bold text-xs sm:text-sm shadow hover:brightness-105 active:scale-95 transition">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="hidden sm:inline">Panier</span>
+          <span id="cartBadge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-gold-400 text-plum-950 text-[11px] font-extrabold flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Carrousel Hero automatique -->
+    <section class="relative overflow-hidden bg-plum-950 text-white">
+      <div class="relative h-[410px] sm:h-[470px] lg:h-[510px] w-full">
+        <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-100 z-10 grad-luxury">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-center">
+            <span class="inline-flex items-center gap-2 w-fit px-3.5 py-1 rounded-full bg-gold-400/20 border border-gold-400/50 text-gold-300 text-xs font-bold uppercase tracking-wider mb-4">
+              <i class="fa-solid fa-crown"></i> Collection 100% Naturelle
+            </span>
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight max-w-2xl">
+              L'élégance absolue avec <span class="text-gold-grad">Aura Hair</span>
+            </h1>
+            <p class="mt-4 text-sm sm:text-base text-white/85 max-w-xl leading-relaxed">
+              Perruques naturelles sélectionnées avec soin à Douala : Acajou Volume, Deep Wave, Bob Cuivré, Brun Miel et plus encore.
+            </p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href="#catalogue" class="px-6 py-3 rounded-full grad-magenta text-white font-bold text-sm shadow-lg hover:brightness-105 transition">
+                Découvrir le catalogue
+              </a>
+              <a data-wa-link href="#" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-sm flex items-center gap-2 transition">
+                <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>WhatsApp Direct
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0 bg-gradient-to-r from-plum-950 via-magenta-700 to-amber-700">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-center">
+            <span class="inline-flex items-center gap-2 w-fit px-3.5 py-1 rounded-full bg-white/15 border border-white/30 text-gold-300 text-xs font-bold uppercase tracking-wider mb-4">
+              <i class="fa-solid fa-sliders"></i> Sur-Mesure
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight max-w-2xl">
+              Longueur <span class="text-gold-grad">12" à 24"</span> &amp; Densité 200%
+            </h2>
+            <p class="mt-4 text-sm sm:text-base text-white/85 max-w-xl leading-relaxed">
+              Ajustez la longueur et la densité dans l'aperçu rapide avec calcul instantané du prix en FCFA.
+            </p>
+            <div class="mt-7">
+              <a href="#catalogue" class="inline-block px-6 py-3 rounded-full bg-gold-400 text-plum-950 font-bold text-sm shadow-lg hover:brightness-105 transition">
+                Personnaliser mon modèle
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0 bg-gradient-to-r from-plum-950 via-plum-800 to-magenta-600">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-center">
+            <span class="inline-flex items-center gap-2 w-fit px-3.5 py-1 rounded-full bg-gold-400/20 border border-gold-400/50 text-gold-300 text-xs font-bold uppercase tracking-wider mb-4">
+              <i class="fa-solid fa-truck-fast"></i> Douala Express
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight max-w-2xl">
+              Livraison <span class="text-gold-grad">Gratuite</span> dès 50 000 FCFA
+            </h2>
+            <p class="mt-4 text-sm sm:text-base text-white/85 max-w-xl leading-relaxed">
+              Ajoutez vos perruques au panier et validez votre commande en un clic sur WhatsApp.
+            </p>
+            <div class="mt-7">
+              <a href="#catalogue" class="inline-block px-6 py-3 rounded-full grad-magenta text-white font-bold text-sm shadow-lg hover:brightness-105 transition">
+                Commander maintenant
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
+        <button type="button" data-hero-dot="0" aria-label="Diapositive 1" class="hero-dot w-8 h-2.5 rounded-full bg-gold-400 transition-all"></button>
+        <button type="button" data-hero-dot="1" aria-label="Diapositive 2" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+        <button type="button" data-hero-dot="2" aria-label="Diapositive 3" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+      </div>
+    </section>
+
+    <!-- Catalogue (20 emplacements dédiés, #1–#10 pré-remplis, #11–#20 via Admin) -->
+    <section id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-magenta-600">Boutique</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-plum-900 mt-1">Nos Modèles Disponibles</h2>
+          <p id="slotsSummaryText" class="text-xs text-plum-900/60 mt-1">10 / 20 espaces utilisés</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div id="categoryPills" class="flex flex-wrap gap-2">
+            <button type="button" data-cat="Tous" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold grad-magenta text-white shadow">Tous</button>
+            <button type="button" data-cat="Lisses" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-plum-900 border border-magenta-200 hover:bg-magenta-50">Lisses</button>
+            <button type="button" data-cat="Ondulées" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-plum-900 border border-magenta-200 hover:bg-magenta-50">Ondulées</button>
+            <button type="button" data-cat="Bouclées" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-plum-900 border border-magenta-200 hover:bg-magenta-50">Bouclées</button>
+            <button type="button" data-cat="Bob" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-plum-900 border border-magenta-200 hover:bg-magenta-50">Bob</button>
+          </div>
+          <select id="sortSelect" class="px-3.5 py-2 rounded-full bg-white border border-magenta-200 text-xs sm:text-sm font-semibold text-plum-900 outline-none focus:border-magenta-600">
+            <option value="newest">Nouveautés</option>
+            <option value="price-asc">Prix croissant</option>
+            <option value="price-desc">Prix décroissant</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+      <div id="emptyCatalogState" class="hidden text-center py-14 bg-white rounded-3xl border border-magenta-100">
+        <i class="fa-solid fa-magnifying-glass text-3xl text-magenta-400 mb-3"></i>
+        <h3 class="font-serif text-xl font-bold text-plum-900">Aucun modèle trouvé</h3>
+        <p class="text-sm text-plum-900/60 mt-1">Modifiez votre recherche ou réinitialisez les filtres.</p>
+        <button id="resetCatalogBtn" type="button" class="mt-4 px-5 py-2.5 rounded-full grad-magenta text-white text-sm font-bold">Tout afficher</button>
+      </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section class="bg-magenta-50/70 border-y border-magenta-100 py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-magenta-600">Avis Clientes</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-plum-900 mt-1">Confiance &amp; Éclat</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="bg-white rounded-3xl p-6 border border-magenta-100 shadow-sm">
+            <div class="flex text-gold-400 text-sm gap-0.5 mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-sm text-plum-900/80 italic leading-relaxed">« L'Ondulée Acajou Volume est sublime, aucune perte de fibre et livrée en moins de 2h à Bonapriso. »</p>
+            <p class="mt-4 text-sm font-bold text-plum-900">Clarisse M. <span class="text-magenta-600 font-medium">&bull; Douala</span></p>
+          </article>
+          <article class="bg-white rounded-3xl p-6 border border-magenta-100 shadow-sm">
+            <div class="flex text-gold-400 text-sm gap-0.5 mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-sm text-plum-900/80 italic leading-relaxed">« J'ai pris la Bob Lisse Cuivré en 12", coupe ultra propre et service WhatsApp très réactif. »</p>
+            <p class="mt-4 text-sm font-bold text-plum-900">Nadia K. <span class="text-magenta-600 font-medium">&bull; Yaoundé</span></p>
+          </article>
+          <article class="bg-white rounded-3xl p-6 border border-magenta-100 shadow-sm">
+            <div class="flex text-gold-400 text-sm gap-0.5 mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-sm text-plum-900/80 italic leading-relaxed">« Densité 180% parfaite sur la Deep Wave, la lace se fond naturellement. Je recommande Aura Hair. »</p>
+            <p class="mt-4 text-sm font-bold text-plum-900">Estelle T. <span class="text-magenta-600 font-medium">&bull; Douala</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="bg-plum-950 text-white py-10 border-t-4 border-gold-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div>
+        <span class="font-serif text-xl font-extrabold">Aura <span class="text-gold-400">Hair</span></span>
+        <span class="text-white/60 ml-2">&bull; Douala, Cameroun</span>
+      </div>
+      <a data-wa-link href="#" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-semibold">
+        <i class="fa-brands fa-whatsapp text-lg"></i>+237 6 91 03 98 93
+      </a>
+      <div class="flex items-center gap-4 text-xs text-white/50">
+        <span>&copy; 2026 Aura Hair</span>
+        <button id="footerAdminBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/15 text-white/70 hover:text-gold-300 transition">
+          <i class="fa-solid fa-lock"></i>Admin
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bouton WhatsApp flottant (href construit dynamiquement en JS) -->
+  <a id="floatingWaBtn" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Aura Hair" class="float-wa fixed bottom-5 right-5 z-30 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl flex items-center justify-center text-3xl border-2 border-white">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Modale Aperçu Rapide -->
+  <div id="quickViewModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-plum-950/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-3xl overflow-hidden border border-magenta-100 max-h-[92vh] overflow-y-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <div class="relative bg-magenta-50 min-h-[300px]">
+          <img id="qvImg" src="" alt="" class="w-full h-full object-cover max-h-[440px]" />
+          <span id="qvCat" class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 text-magenta-600 text-xs font-extrabold shadow"></span>
+        </div>
+        <div class="p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h3 id="qvTitle" class="font-serif text-2xl font-extrabold text-plum-900"></h3>
+              <button id="closeQvBtn" type="button" class="w-8 h-8 rounded-full bg-magenta-50 text-plum-900 hover:bg-magenta-100 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <p id="qvPrice" class="text-2xl font-extrabold text-magenta-600 mt-2"></p>
+            <p id="qvDesc" class="text-sm text-plum-900/75 mt-3 leading-relaxed"></p>
+
+            <div class="mt-5">
+              <span class="block text-xs font-bold uppercase tracking-wider text-plum-900 mb-2">Longueur</span>
+              <div id="qvLengths" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="mt-4">
+              <span class="block text-xs font-bold uppercase tracking-wider text-plum-900 mb-2">Densité</span>
+              <div id="qvDensities" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <button id="qvAddBtn" type="button" class="mt-6 w-full py-3.5 rounded-xl grad-luxury text-white font-bold text-sm shadow-lg hover:brightness-105 transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-bag-shopping"></i>Ajouter au panier
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panier latéral -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-plum-950/60 backdrop-blur-sm">
+    <aside class="ml-auto h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="px-6 py-5 border-b border-magenta-100 bg-cream flex items-center justify-between">
+        <h3 class="font-serif text-xl font-extrabold text-plum-900 flex items-center gap-2">
+          <i class="fa-solid fa-bag-shopping text-magenta-600"></i>Votre Panier
+        </h3>
+        <button id="closeCartBtn" type="button" class="w-9 h-9 rounded-full hover:bg-magenta-50 text-plum-900 flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="px-6 py-3.5 bg-magenta-50/80 border-b border-magenta-100">
+        <p id="shippingLabel" class="text-xs font-semibold text-plum-900 mb-2"></p>
+        <div class="w-full h-2.5 rounded-full bg-magenta-200/70 overflow-hidden">
+          <div id="shippingBar" class="h-full rounded-full grad-luxury transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div id="cartList" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+      <div class="p-6 border-t border-magenta-100 bg-cream space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-semibold text-plum-900/75">Sous-total</span>
+          <span id="cartSubtotal" class="text-xl font-extrabold text-plum-900">0 FCFA</span>
+        </div>
+        <a id="cartWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-xl"></i>Commander sur WhatsApp
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modale Connexion Admin -->
+  <div id="loginModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-plum-950/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden border border-magenta-100">
+      <div class="px-6 py-5 border-b border-magenta-100 bg-cream flex items-center justify-between">
+        <h3 class="font-serif text-lg font-extrabold text-plum-900">Connexion Admin</h3>
+        <button id="closeLoginBtn" type="button" class="w-8 h-8 rounded-full hover:bg-magenta-50 text-plum-900 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="loginForm" class="p-6 space-y-4">
+        <div>
+          <label for="loginPassInput" class="block text-sm font-semibold text-plum-900 mb-1.5">Mot de passe</label>
+          <input id="loginPassInput" type="password" required autocomplete="current-password" placeholder="Entrez le mot de passe" class="w-full px-4 py-2.5 rounded-xl border border-magenta-200 focus:border-magenta-600 outline-none text-sm" />
+          <p id="loginError" class="hidden text-xs text-rose-600 font-semibold mt-1.5"></p>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl grad-luxury text-white font-bold text-sm shadow">
+          <i class="fa-solid fa-unlock-keyhole mr-1.5"></i>Déverrouiller
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale Changement Mot de passe -->
+  <div id="passModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-plum-950/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden border border-magenta-100">
+      <div class="px-6 py-4 border-b border-magenta-100 bg-cream flex items-center justify-between">
+        <h3 class="font-serif text-lg font-extrabold text-plum-900">Nouveau mot de passe</h3>
+        <button id="closePassBtn" type="button" class="w-8 h-8 rounded-full hover:bg-magenta-50 text-plum-900 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="passForm" class="p-6 space-y-4">
+        <input id="newPassInput" type="password" minlength="4" required placeholder="Nouveau mot de passe (min. 4)" class="w-full px-4 py-2.5 rounded-xl border border-magenta-200 focus:border-magenta-600 outline-none text-sm" />
+        <input id="confirmPassInput" type="password" minlength="4" required placeholder="Confirmer le mot de passe" class="w-full px-4 py-2.5 rounded-xl border border-magenta-200 focus:border-magenta-600 outline-none text-sm" />
+        <p id="passError" class="hidden text-xs text-rose-600 font-semibold"></p>
+        <button type="submit" class="w-full py-3 rounded-xl grad-luxury text-white font-bold text-sm shadow">Enregistrer</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale Admin : 20 Espaces Photo -->
+  <div id="adminSlotsModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-plum-950/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl overflow-hidden border border-magenta-100 max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-magenta-100 bg-cream flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button id="backSlotsGridBtn" type="button" class="hidden px-3 py-1.5 rounded-full bg-white border border-magenta-200 text-xs font-bold text-plum-900 hover:bg-magenta-50">
+            <i class="fa-solid fa-arrow-left mr-1"></i>Retour
+          </button>
+          <div>
+            <h3 class="font-serif text-xl font-extrabold text-plum-900">20 Espaces Photo</h3>
+            <div class="flex flex-wrap items-center gap-2 mt-0.5">
+              <span id="slotsCountBadge" class="px-2.5 py-0.5 rounded-full bg-magenta-100 text-magenta-700 text-[11px] font-bold">10 / 20 espaces utilisés</span>
+              <span id="slotsSaveIndicator" class="text-[11px] font-semibold text-emerald-600">
+                <i class="fa-solid fa-circle-check mr-1"></i>Enregistré automatiquement
+              </span>
+            </div>
+          </div>
+        </div>
+        <button id="closeAdminSlotsBtn" type="button" class="w-9 h-9 rounded-full hover:bg-magenta-50 text-plum-900 flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1">
+        <div id="slotsGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3.5"></div>
+
+        <form id="slotEditorForm" class="hidden space-y-5 max-w-2xl mx-auto">
+          <div class="flex items-center justify-between pb-3 border-b border-magenta-100">
+            <h4 id="editorSlotHeading" class="font-serif text-lg font-extrabold text-plum-900">Emplacement #1</h4>
+            <span class="text-xs font-semibold text-emerald-600"><i class="fa-solid fa-cloud-arrow-up mr-1"></i>Enregistré automatiquement</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 items-start">
+            <div class="space-y-2">
+              <div class="aspect-[3/4] rounded-2xl bg-magenta-50 border-2 border-dashed border-magenta-200 overflow-hidden flex items-center justify-center">
+                <img id="slotPreviewImg" src="" alt="Aperçu" class="hidden w-full h-full object-cover" />
+                <div id="slotPreviewEmpty" class="text-center p-4 text-magenta-400">
+                  <i class="fa-solid fa-camera text-3xl mb-2"></i>
+                  <p class="text-xs font-semibold">Aucune photo</p>
+                </div>
+              </div>
+              <label for="slotFileInput" class="cursor-pointer w-full py-2.5 px-3 rounded-xl bg-magenta-50 hover:bg-magenta-100 text-magenta-700 text-xs font-bold flex items-center justify-center gap-2 border border-magenta-200">
+                <i class="fa-solid fa-upload"></i>Importer / Remplacer
+              </label>
+              <input id="slotFileInput" type="file" accept="image/*" class="hidden" />
+            </div>
+
+            <div class="sm:col-span-2 space-y-3.5">
+              <div>
+                <label for="slotTitleField" class="block text-xs font-bold text-plum-900 mb-1">Nom du modèle</label>
+                <input id="slotTitleField" type="text" required placeholder="Ex: Ondulée Acajou Volume" class="w-full px-3.5 py-2.5 rounded-xl border border-magenta-200 focus:border-magenta-600 outline-none text-sm" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="slotCatField" class="block text-xs font-bold text-plum-900 mb-1">Catégorie</label>
+                  <select id="slotCatField" class="w-full px-3.5 py-2.5 rounded-xl border border-magenta-200 focus:border-magenta-600 outline-none text-sm">
+                    <option value="Lisses">Lisses</option>
+                    <option value="Ondulées">Ondulées</option>
+                    <option value="Bouclées">Bouclées</option>
+                    <option value="Bob">Bob</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="slotPriceField" class="block text-xs font-bold text-plum-900 mb-1">Prix (FCFA)</label>
+                  <input id="slotPriceField" type="number" min="1000" step="500" required placeholder="68000" class="w-full px-3.5 py-2.5 rounded-xl border border-magenta-200 focus:border-magenta-600 outline-none text-sm" />
+                </div>
+              </div>
+              <div>
+                <label for="slotLengthField" class="block text-xs font-bold text-plum-900 mb-1">Longueur par défaut</label>
+                <select id="slotLengthField" class="w-full px-3.5 py-2.5 rounded-xl border border-magenta-200 focus:border-magenta-600 outline-none text-sm">
+                  <option value='12"'>12"</option>
+                  <option value='14"'>14"</option>
+                  <option value='16"'>16"</option>
+                  <option value='18"'>18"</option>
+                  <option value='20"'>20"</option>
+                  <option value='24"'>24"</option>
+                </select>
+              </div>
+              <div>
+                <label for="slotDescField" class="block text-xs font-bold text-plum-900 mb-1">Description</label>
+                <textarea id="slotDescField" rows="3" placeholder="Texture, lace, entretien..." class="w-full px-3.5 py-2.5 rounded-xl border border-magenta-200 focus:border-magenta-600 outline-none text-sm"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="submit" class="flex-1 py-3.5 rounded-xl grad-luxury text-white font-bold text-sm shadow flex items-center justify-center gap-2">
+              <i class="fa-solid fa-floppy-disk"></i>Enregistrer et publier
+            </button>
+            <button id="clearSlotBtn" type="button" class="hidden px-5 py-3.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white font-bold text-sm transition">
+              <i class="fa-solid fa-trash mr-1"></i>Vider l'espace
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast non-bloquant -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-3 rounded-full bg-plum-950 text-white border border-gold-400/50 shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const WA_PHONE = "237" + "691039893";
+    const FREE_SHIPPING = 50000;
+    const TOTAL_SLOTS = 20;
+    const SLOTS_KEY = "aura_hair_slots_v4";
+    const PASS_KEY = "aura_hair_admin_pass";
+    const DEFAULT_PASS = "aura2026";
+    const SESSION_KEY = "aura_hair_admin_session";
+
+    const LENGTHS = ['12"', '14"', '16"', '18"', '20"', '24"'];
+    const LENGTH_ADD = { '12"': 0, '14"': 5000, '16"': 10000, '18"': 15000, '20"': 22000, '24"': 32000 };
+    const DENSITIES = ['150%', '180%', '200%'];
+    const DENSITY_ADD = { '150%': 0, '180%': 8000, '200%': 16000 };
+
+    function buildWaUrl(text) {
+      const base = "https://" + "wa.me/" + WA_PHONE;
+      return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+    }
+
+    // Visuels Canvas stylisés en data-URL pour un rendu immédiat en aperçu
+    function makeCanvasPlaceholder(bgTop, bgBot, hairColor, badgeText, lenText) {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 480;
+        c.height = 640;
+        const ctx = c.getContext("2d");
+        const grad = ctx.createLinearGradient(0, 0, 480, 640);
+        grad.addColorStop(0, bgTop);
+        grad.addColorStop(1, bgBot);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 480, 640);
+
+        // Chevelure stylisée
+        ctx.fillStyle = hairColor;
+        ctx.beginPath();
+        ctx.ellipse(240, 325, 148, 212, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Épaules
+        ctx.fillStyle = "#D8A382";
+        ctx.beginPath();
+        ctx.moveTo(175, 495);
+        ctx.quadraticCurveTo(240, 535, 305, 495);
+        ctx.lineTo(350, 640);
+        ctx.lineTo(130, 640);
+        ctx.closePath();
+        ctx.fill();
+
+        // Visage stylisé
+        ctx.fillStyle = "#E8B794";
+        ctx.beginPath();
+        ctx.ellipse(240, 290, 74, 98, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Frange / lace
+        ctx.fillStyle = hairColor;
+        ctx.beginPath();
+        ctx.moveTo(166, 255);
+        ctx.quadraticCurveTo(240, 185, 314, 255);
+        ctx.quadraticCurveTo(295, 152, 240, 148);
+        ctx.quadraticCurveTo(185, 152, 166, 255);
+        ctx.fill();
+
+        // Ruban or en bas
+        ctx.fillStyle = "rgba(42, 6, 25, 0.88)";
+        ctx.beginPath();
+        ctx.roundRect(42, 560, 396, 52, 26);
+        ctx.fill();
+
+        ctx.fillStyle = "#F9DC6D";
+        ctx.font = "700 18px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`${badgeText}  •  ${lenText}`, 240, 586);
+
+        return c.toDataURL("image/jpeg", 0.85);
+      } catch (_) {
+        return "https://placehold.co/480x640/FCE4EF/4A0E2E?text=Aura+Hair";
+      }
+    }
+
+    function createSeedSlots() {
+      return {
+        1:  { slot: 1,  title: "Ondulée Acajou Volume",     category: "Ondulées", price: 68000, length: '18"', description: "Ondulations glamour acajou profond avec volume aérien et lace naturelle.", image: makeCanvasPlaceholder("#FFF9F5", "#FCE4EF", "#7A2E23", "ACAJOU VOLUME", '18"'), updatedAt: 10 },
+        2:  { slot: 2,  title: "Bouclée Naturelle HD",      category: "Bouclées", price: 72000, length: '20"', description: "Boucles rebondissantes sur lace HD transparente avec raie naturelle.", image: makeCanvasPlaceholder("#FFF9F5", "#F9C2DA", "#1E1518", "BOUCLÉE HD", '20"'), updatedAt: 9 },
+        3:  { slot: 3,  title: "Bob Lisse Cuivré",          category: "Bob",      price: 45000, length: '12"', description: "Carré court cuivré lumineux, coupe nette et toucher soyeux.", image: makeCanvasPlaceholder("#FFF9F5", "#FCE4EF", "#9E3B24", "BOB CUIVRÉ", '12"'), updatedAt: 8 },
+        4:  { slot: 4,  title: "Lisse Brun Miel",           category: "Lisses",   price: 75000, length: '22"', description: "Longueur lisse brun miel aux reflets chauds et tombé fluide.", image: makeCanvasPlaceholder("#FFF9F5", "#F9C2DA", "#6E4A32", "BRUN MIEL", '22"'), updatedAt: 7 },
+        5:  { slot: 5,  title: "Collection Bob 4 Styles",   category: "Bob",      price: 52000, length: '14"', description: "Quatre inspirations carré en lace frontale souple.", image: makeCanvasPlaceholder("#FFF9F5", "#FCE4EF", "#9E6A40", "BOB 4 STYLES", '14"'), updatedAt: 6 },
+        6:  { slot: 6,  title: "Deep Wave Longue",          category: "Bouclées", price: 88000, length: '24"', description: "Vagues profondes XXL chocolat et noir intense.", image: makeCanvasPlaceholder("#FFF9F5", "#F9C2DA", "#2A1B19", "DEEP WAVE", '24"'), updatedAt: 5 },
+        7:  { slot: 7,  title: "Pixie Cut & Ondes Courtes", category: "Bob",      price: 42000, length: '12"', description: "Coupes courtes sculptées et finger waves élégantes.", image: makeCanvasPlaceholder("#FFF9F5", "#FCE4EF", "#6D1B36", "PIXIE CUT", '12"'), updatedAt: 4 },
+        8:  { slot: 8,  title: "Bouclée Chocolat Lace",     category: "Bouclées", price: 74000, length: '20"', description: "Boucles chocolat riches et volumineuses avec lace pré-épilée.", image: makeCanvasPlaceholder("#FFF9F5", "#F9C2DA", "#4A2A1D", "CHOCOLAT LACE", '20"'), updatedAt: 3 },
+        9:  { slot: 9,  title: "Bouncy Blowout 4 Teintes",  category: "Ondulées", price: 70000, length: '18"', description: "Brushing rebondissant effet salon en 4 teintes lumineuses.", image: makeCanvasPlaceholder("#FFF9F5", "#FCE4EF", "#B86E32", "BOUNCY BLOWOUT", '18"'), updatedAt: 2 },
+        10: { slot: 10, title: "Ondulée Noire Profonde",    category: "Ondulées", price: 69000, length: '20"', description: "Ondulations naturelles noir ébène souples et brillantes.", image: makeCanvasPlaceholder("#FFF9F5", "#F9C2DA", "#171216", "NOIRE PROFONDE", '20"'), updatedAt: 1 },
+      };
+    }
+
+    let slots = loadSlots();
+    let cart = [];
+    let selectedCategory = "Tous";
+    let searchTerm = "";
+    let sortBy = "newest";
+    let isAdmin = sessionStorage.getItem(SESSION_KEY) === "true";
+    let editingSlot = 1;
+    let pendingImageData = "";
+    let qvProduct = null;
+    let qvLength = '16"';
+    let qvDensity = "150%";
+    let heroIdx = 0;
+    let toastTimeout = null;
+
+    let firestoreDb = null;
+    let firestoreReady = false;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "aura-hair-app";
+
+    async function initFirestore() {
+      try {
+        if (typeof __firebase_config === "undefined") return;
+        const app = initializeApp(JSON.parse(__firebase_config));
+        const auth = getAuth(app);
+        firestoreDb = getFirestore(app);
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        firestoreReady = true;
+        const snap = await getDocs(collection(firestoreDb, "artifacts", appId, "public", "data", "aura_hair_slots"));
+        if (!snap.empty) {
+          const merged = { ...slots };
+          snap.forEach((d) => {
+            const data = d.data();
+            if (data && Number(data.slot) >= 1 && Number(data.slot) <= TOTAL_SLOTS) {
+              merged[Number(data.slot)] = data;
+            }
+          });
+          slots = merged;
+          localStorage.setItem(SLOTS_KEY, JSON.stringify(slots));
+          renderCatalog();
+          renderSlotsGrid();
+        }
+      } catch (err) {
+        console.warn("Firestore non actif, stockage local conservé :", err);
+      }
+    }
+
+    async function syncSlotFirestore(slotNum, data) {
+      if (!firestoreDb || !firestoreReady) return;
+      try {
+        const ref = doc(firestoreDb, "artifacts", appId, "public", "data", "aura_hair_slots", `slot_${slotNum}`);
+        if (data) await setDoc(ref, data);
+        else await deleteDoc(ref);
+      } catch (err) {
+        console.warn("Erreur sync Firestore :", err);
+      }
+    }
+
+    function loadSlots() {
+      try {
+        const raw = localStorage.getItem(SLOTS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && Object.keys(parsed).length > 0) return parsed;
+        }
+      } catch (_) {}
+      return createSeedSlots();
+    }
+
+    function saveSlots(slotNum, entry) {
+      try {
+        localStorage.setItem(SLOTS_KEY, JSON.stringify(slots));
+        setSaveIndicator("ok", "Enregistré automatiquement");
+      } catch (_) {
+        setSaveIndicator("err", "Stockage local plein");
+        showToast("Image trop volumineuse pour le stockage.", true);
+      }
+      syncSlotFirestore(slotNum, entry);
+    }
+
+    function setSaveIndicator(type, text) {
+      const el = document.getElementById("slotsSaveIndicator");
+      const barEl = document.getElementById("adminBarSaveStatus");
+      if (barEl) barEl.textContent = text;
+      if (!el) return;
+      if (type === "busy") {
+        el.className = "text-[11px] font-semibold text-amber-600";
+        el.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i>${text}`;
+      } else if (type === "err") {
+        el.className = "text-[11px] font-semibold text-rose-600";
+        el.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i>${text}`;
+      } else {
+        el.className = "text-[11px] font-semibold text-emerald-600";
+        el.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>${text}`;
+      }
+    }
+
+    function formatFCFA(n) {
+      return Number(n || 0).toLocaleString("fr-FR") + " FCFA";
+    }
+
+    function showToast(msg, isErr = false) {
+      const el = document.getElementById("toast");
+      el.innerHTML = `<i class="fa-solid ${isErr ? "fa-circle-exclamation text-rose-400" : "fa-circle-check text-emerald-400"}"></i><span>${msg}</span>`;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    function getAdminPass() {
+      return localStorage.getItem(PASS_KEY) || DEFAULT_PASS;
+    }
+
+    function requireAdmin(action) {
+      if (!isAdmin) {
+        showToast(`Action réservée à l'administrateur (${action}).`, true);
+        return false;
+      }
+      return true;
+    }
+
+    function compressCanvas(file, maxW = 720, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function applyStaticWaLinks() {
+      const directUrl = buildWaUrl("Bonjour Aura Hair, je souhaite des informations sur vos perruques naturelles.");
+      document.querySelectorAll("[data-wa-link]").forEach((a) => { a.href = directUrl; });
+      const floatBtn = document.getElementById("floatingWaBtn");
+      if (floatBtn) floatBtn.href = directUrl;
+    }
+
+    function setHeroSlide(index) {
+      const slides = document.querySelectorAll(".hero-slide");
+      const dots = document.querySelectorAll(".hero-dot");
+      heroIdx = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        s.classList.toggle("opacity-100", i === heroIdx);
+        s.classList.toggle("z-10", i === heroIdx);
+        s.classList.toggle("opacity-0", i !== heroIdx);
+        s.classList.toggle("z-0", i !== heroIdx);
+      });
+      dots.forEach((d, i) => {
+        d.className = i === heroIdx
+          ? "hero-dot w-8 h-2.5 rounded-full bg-gold-400 transition-all"
+          : "hero-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all";
+      });
+    }
+
+    function renderCatalog() {
+      const all = Object.values(slots).filter((s) => s && s.title && s.image);
+      document.getElementById("slotsSummaryText").textContent = `${all.length} / ${TOTAL_SLOTS} espaces utilisés`;
+
+      const filtered = all.filter((item) => {
+        const catOk = selectedCategory === "Tous" || item.category === selectedCategory;
+        const q = searchTerm.trim().toLowerCase();
+        const searchOk = !q || item.title.toLowerCase().includes(q) || item.category.toLowerCase().includes(q) || (item.description || "").toLowerCase().includes(q);
+        return catOk && searchOk;
+      });
+
+      if (sortBy === "price-asc") filtered.sort((a, b) => a.price - b.price);
+      else if (sortBy === "price-desc") filtered.sort((a, b) => b.price - a.price);
+      else filtered.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+      const grid = document.getElementById("productsGrid");
+      const empty = document.getElementById("emptyCatalogState");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = filtered.map((p) => `
+        <article class="card-lift bg-white rounded-3xl overflow-hidden border border-magenta-100 shadow-sm flex flex-col">
+          <div class="relative aspect-[3/4] bg-magenta-50 overflow-hidden cursor-pointer" data-qv="${p.slot}">
+            <img src="${p.image}" alt="${p.title}" onerror="this.onerror=null;this.src='https://placehold.co/480x640/FCE4EF/4A0E2E?text=Aura+Hair';" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-magenta-600 text-[11px] font-extrabold shadow">${p.category}</span>
+            <button type="button" data-qv="${p.slot}" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-plum-950/85 text-white text-xs font-semibold hover:bg-plum-900">
+              <i class="fa-solid fa-eye mr-1"></i>Aperçu
+            </button>
+          </div>
+          <div class="p-4 flex flex-col flex-1 justify-between">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-plum-900 leading-snug cursor-pointer hover:text-magenta-600" data-qv="${p.slot}">${p.title}</h3>
+              <p class="text-magenta-600 font-extrabold text-base mt-1">${formatFCFA(p.price)}</p>
+            </div>
+            <button type="button" data-add="${p.slot}" class="mt-4 w-full py-2.5 rounded-xl grad-magenta text-white text-xs sm:text-sm font-bold shadow hover:brightness-105 flex items-center justify-center gap-2">
+              <i class="fa-solid fa-bag-shopping"></i>Ajouter au panier
+            </button>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("[data-qv]").forEach((el) => el.addEventListener("click", () => openQuickView(Number(el.dataset.qv))));
+      grid.querySelectorAll("[data-add]").forEach((btn) => btn.addEventListener("click", () => {
+        const p = slots[Number(btn.dataset.add)];
+        if (p) addToCart(p, p.length || '16"', "150%", p.price);
+      }));
+    }
+
+    function computeQvPrice() {
+      if (!qvProduct) return 0;
+      return Number(qvProduct.price) + (LENGTH_ADD[qvLength] || 0) + (DENSITY_ADD[qvDensity] || 0);
+    }
+
+    function renderQvSelectors() {
+      const lenBox = document.getElementById("qvLengths");
+      lenBox.innerHTML = LENGTHS.map((l) => `
+        <button type="button" data-len="${l}" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${l === qvLength ? "grad-magenta text-white border-transparent" : "bg-white text-plum-900 border-magenta-200 hover:bg-magenta-50"}">${l}</button>
+      `).join("");
+      lenBox.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+        qvLength = b.dataset.len;
+        renderQvSelectors();
+        document.getElementById("qvPrice").textContent = formatFCFA(computeQvPrice());
+      }));
+
+      const denBox = document.getElementById("qvDensities");
+      denBox.innerHTML = DENSITIES.map((d) => `
+        <button type="button" data-den="${d}" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${d === qvDensity ? "bg-plum-950 text-gold-300 border-transparent" : "bg-white text-plum-900 border-magenta-200 hover:bg-magenta-50"}">${d}</button>
+      `).join("");
+      denBox.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+        qvDensity = b.dataset.den;
+        renderQvSelectors();
+        document.getElementById("qvPrice").textContent = formatFCFA(computeQvPrice());
+      }));
+    }
+
+    function openQuickView(slotNum) {
+      const p = slots[slotNum];
+      if (!p) return;
+      qvProduct = p;
+      qvLength = LENGTHS.includes(p.length) ? p.length : '16"';
+      qvDensity = "150%";
+      const qvImg = document.getElementById("qvImg");
+      qvImg.onerror = () => { qvImg.onerror = null; qvImg.src = "https://placehold.co/480x640/FCE4EF/4A0E2E?text=Aura+Hair"; };
+      qvImg.src = p.image;
+      document.getElementById("qvCat").textContent = p.category;
+      document.getElementById("qvTitle").textContent = p.title;
+      document.getElementById("qvDesc").textContent = p.description || "Cheveux 100% naturels sélectionnés par Aura Hair.";
+      document.getElementById("qvPrice").textContent = formatFCFA(computeQvPrice());
+      renderQvSelectors();
+      document.getElementById("quickViewModal").classList.remove("hidden");
+    }
+
+    function addToCart(product, length, density, unitPrice) {
+      const key = `${product.slot}_${length}_${density}`;
+      const existing = cart.find((item) => item.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, title: product.title, image: product.image, length, density, unitPrice, qty: 1 });
+      renderCart();
+      showToast(`${product.title} ajouté au panier.`);
+    }
+
+    function renderCart() {
+      const qtyTotal = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
+      document.getElementById("cartBadge").textContent = qtyTotal;
+      document.getElementById("cartSubtotal").textContent = formatFCFA(subtotal);
+
+      const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING) * 100));
+      document.getElementById("shippingBar").style.width = `${pct}%`;
+      const left = FREE_SHIPPING - subtotal;
+      document.getElementById("shippingLabel").innerHTML = left <= 0
+        ? `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>Livraison <strong>GRATUITE</strong> à Douala débloquée !`
+        : `Plus que <strong>${formatFCFA(left)}</strong> pour la livraison gratuite à Douala.`;
+
+      const list = document.getElementById("cartList");
+      if (cart.length === 0) {
+        list.innerHTML = `<div class="text-center py-12 text-plum-900/50"><i class="fa-solid fa-bag-shopping text-4xl text-magenta-200 mb-3"></i><p class="text-sm font-semibold">Votre panier est vide</p></div>`;
+      } else {
+        list.innerHTML = cart.map((item, idx) => `
+          <div class="flex gap-3 p-3 rounded-2xl bg-cream border border-magenta-100">
+            <img src="${item.image}" alt="${item.title}" onerror="this.onerror=null;this.src='https://placehold.co/120x160/FCE4EF/4A0E2E?text=Aura';" class="w-16 h-20 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h4 class="font-bold text-sm text-plum-900 truncate">${item.title}</h4>
+              <p class="text-[11px] text-plum-900/60 mt-0.5">${item.length} &bull; ${item.density}</p>
+              <p class="text-magenta-600 font-extrabold text-sm mt-1">${formatFCFA(item.unitPrice * item.qty)}</p>
+              <div class="flex items-center gap-2 mt-2">
+                <button type="button" data-dec="${idx}" class="w-6 h-6 rounded-full bg-white border border-magenta-200 text-xs font-bold">-</button>
+                <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                <button type="button" data-inc="${idx}" class="w-6 h-6 rounded-full bg-white border border-magenta-200 text-xs font-bold">+</button>
+                <button type="button" data-del="${idx}" class="ml-auto text-rose-500 hover:text-rose-700 text-xs"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        `).join("");
+
+        list.querySelectorAll("[data-dec]").forEach((b) => b.addEventListener("click", () => {
+          const i = Number(b.dataset.dec);
+          cart[i].qty -= 1;
+          if (cart[i].qty <= 0) cart.splice(i, 1);
+          renderCart();
+        }));
+        list.querySelectorAll("[data-inc]").forEach((b) => b.addEventListener("click", () => {
+          cart[Number(b.dataset.inc)].qty += 1;
+          renderCart();
+        }));
+        list.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", () => {
+          cart.splice(Number(b.dataset.del), 1);
+          renderCart();
+        }));
+      }
+
+      const waLink = document.getElementById("cartWhatsappLink");
+      if (cart.length === 0) {
+        waLink.href = buildWaUrl("Bonjour Aura Hair, je souhaite passer commande.");
+      } else {
+        const lines = ["Bonjour Aura Hair, voici ma commande :", ""];
+        cart.forEach((i) => lines.push(`- ${i.qty}x ${i.title} (${i.length}, ${i.density}) : ${formatFCFA(i.unitPrice * i.qty)}`));
+        lines.push("", `Sous-total : ${formatFCFA(subtotal)}`);
+        if (subtotal >= FREE_SHIPPING) lines.push("Livraison Douala : GRATUITE");
+        waLink.href = buildWaUrl(lines.join("\n"));
+      }
+    }
+
+    function syncAdminState() {
+      document.getElementById("adminBar").classList.toggle("hidden", !isAdmin);
+      const icon = document.getElementById("headerLockIcon");
+      icon.className = isAdmin ? "fa-solid fa-lock-open text-sm text-emerald-600" : "fa-solid fa-lock text-sm";
+      if (!isAdmin) document.getElementById("adminSlotsModal").classList.add("hidden");
+    }
+
+    function openAdminFlow() {
+      if (isAdmin) {
+        showSlotsGrid();
+        document.getElementById("adminSlotsModal").classList.remove("hidden");
+      } else {
+        document.getElementById("loginError").classList.add("hidden");
+        document.getElementById("loginPassInput").value = "";
+        document.getElementById("loginModal").classList.remove("hidden");
+      }
+    }
+
+    function renderSlotsGrid() {
+      const used = Object.values(slots).filter((s) => s && s.title && s.image).length;
+      document.getElementById("slotsCountBadge").textContent = `${used} / ${TOTAL_SLOTS} espaces utilisés`;
+      const grid = document.getElementById("slotsGrid");
+      let html = "";
+      for (let i = 1; i <= TOTAL_SLOTS; i++) {
+        const s = slots[i];
+        if (s && s.image) {
+          html += `
+            <button type="button" data-slot="${i}" class="relative aspect-[3/4] rounded-2xl overflow-hidden border-2 border-magenta-200 hover:border-magenta-600 text-left shadow-sm">
+              <img src="${s.image}" alt="${s.title}" onerror="this.onerror=null;this.src='https://placehold.co/240x320/FCE4EF/4A0E2E?text=%23${i}';" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-plum-950/85 via-transparent to-transparent"></div>
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-plum-950/80 text-gold-300 text-[10px] font-bold">#${i}</span>
+              <div class="absolute bottom-2 left-2 right-2 text-white">
+                <p class="text-[11px] font-bold truncate">${s.title}</p>
+                <p class="text-[10px] text-gold-300 font-semibold">${formatFCFA(s.price)}</p>
+              </div>
+            </button>`;
+        } else {
+          html += `
+            <button type="button" data-slot="${i}" class="aspect-[3/4] rounded-2xl border-2 border-dashed border-magenta-200 hover:border-magenta-500 bg-magenta-50/50 flex flex-col items-center justify-center text-magenta-500">
+              <span class="text-xs font-extrabold text-plum-900/50 mb-1">#${i}</span>
+              <i class="fa-solid fa-plus text-xl mb-1"></i>
+              <span class="text-[11px] font-semibold">Libre</span>
+            </button>`;
+        }
+      }
+      grid.innerHTML = html;
+      grid.querySelectorAll("[data-slot]").forEach((btn) => btn.addEventListener("click", () => openSlotEditor(Number(btn.dataset.slot))));
+    }
+
+    function showSlotsGrid() {
+      document.getElementById("slotsGrid").classList.remove("hidden");
+      document.getElementById("slotEditorForm").classList.add("hidden");
+      document.getElementById("backSlotsGridBtn").classList.add("hidden");
+      renderSlotsGrid();
+    }
+
+    function openSlotEditor(slotNum) {
+      if (!requireAdmin("modifier un emplacement")) return;
+      editingSlot = slotNum;
+      const existing = slots[slotNum];
+      document.getElementById("slotsGrid").classList.add("hidden");
+      document.getElementById("slotEditorForm").classList.remove("hidden");
+      document.getElementById("backSlotsGridBtn").classList.remove("hidden");
+      document.getElementById("editorSlotHeading").textContent = `Emplacement #${slotNum}`;
+
+      const img = document.getElementById("slotPreviewImg");
+      const empty = document.getElementById("slotPreviewEmpty");
+      const clearBtn = document.getElementById("clearSlotBtn");
+
+      if (existing && existing.image) {
+        pendingImageData = existing.image;
+        img.src = existing.image;
+        img.classList.remove("hidden");
+        empty.classList.add("hidden");
+        document.getElementById("slotTitleField").value = existing.title || "";
+        document.getElementById("slotCatField").value = existing.category || "Ondulées";
+        document.getElementById("slotPriceField").value = existing.price || "";
+        document.getElementById("slotLengthField").value = existing.length || '16"';
+        document.getElementById("slotDescField").value = existing.description || "";
+        clearBtn.classList.remove("hidden");
+      } else {
+        pendingImageData = "";
+        img.src = "";
+        img.classList.add("hidden");
+        empty.classList.remove("hidden");
+        document.getElementById("slotEditorForm").reset();
+        clearBtn.classList.add("hidden");
+      }
+    }
+
+    document.querySelectorAll("[data-hero-dot]").forEach((dot) => dot.addEventListener("click", () => setHeroSlide(Number(dot.dataset.heroDot))));
+    setInterval(() => setHeroSlide(heroIdx + 1), 5500);
+
+    document.getElementById("searchInput").addEventListener("input", (e) => { searchTerm = e.target.value; renderCatalog(); });
+    document.getElementById("sortSelect").addEventListener("change", (e) => { sortBy = e.target.value; renderCatalog(); });
+    document.querySelectorAll(".cat-pill").forEach((pill) => pill.addEventListener("click", () => {
+      selectedCategory = pill.dataset.cat;
+      document.querySelectorAll(".cat-pill").forEach((p) => {
+        p.className = p === pill
+          ? "cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold grad-magenta text-white shadow"
+          : "cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-plum-900 border border-magenta-200 hover:bg-magenta-50";
+      });
+      renderCatalog();
+    }));
+    document.getElementById("resetCatalogBtn").addEventListener("click", () => {
+      searchTerm = "";
+      document.getElementById("searchInput").value = "";
+      selectedCategory = "Tous";
+      document.querySelector('.cat-pill[data-cat="Tous"]').click();
+    });
+
+    document.getElementById("closeQvBtn").addEventListener("click", () => document.getElementById("quickViewModal").classList.add("hidden"));
+    document.getElementById("quickViewModal").addEventListener("click", (e) => { if (e.target.id === "quickViewModal") e.currentTarget.classList.add("hidden"); });
+    document.getElementById("qvAddBtn").addEventListener("click", () => {
+      if (!qvProduct) return;
+      addToCart(qvProduct, qvLength, qvDensity, computeQvPrice());
+      document.getElementById("quickViewModal").classList.add("hidden");
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", () => document.getElementById("cartOverlay").classList.remove("hidden"));
+    document.getElementById("closeCartBtn").addEventListener("click", () => document.getElementById("cartOverlay").classList.add("hidden"));
+    document.getElementById("cartOverlay").addEventListener("click", (e) => { if (e.target.id === "cartOverlay") e.currentTarget.classList.add("hidden"); });
+
+    document.getElementById("headerLockBtn").addEventListener("click", openAdminFlow);
+    document.getElementById("footerAdminBtn").addEventListener("click", openAdminFlow);
+    document.getElementById("barManageSlotsBtn").addEventListener("click", openAdminFlow);
+    document.getElementById("closeLoginBtn").addEventListener("click", () => document.getElementById("loginModal").classList.add("hidden"));
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (document.getElementById("loginPassInput").value.trim() === getAdminPass()) {
+        isAdmin = true;
+        sessionStorage.setItem(SESSION_KEY, "true");
+        document.getElementById("loginModal").classList.add("hidden");
+        syncAdminState();
+        showSlotsGrid();
+        document.getElementById("adminSlotsModal").classList.remove("hidden");
+        showToast("Mode Admin activé.");
+      } else {
+        const err = document.getElementById("loginError");
+        err.textContent = "Mot de passe incorrect.";
+        err.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("barLogoutBtn").addEventListener("click", () => {
+      isAdmin = false;
+      sessionStorage.removeItem(SESSION_KEY);
+      syncAdminState();
+      showToast("Déconnecté du mode Admin.");
+    });
+
+    document.getElementById("barChangePassBtn").addEventListener("click", () => {
+      if (!requireAdmin("changer le mot de passe")) return;
+      document.getElementById("passError").classList.add("hidden");
+      document.getElementById("passForm").reset();
+      document.getElementById("passModal").classList.remove("hidden");
+    });
+    document.getElementById("closePassBtn").addEventListener("click", () => document.getElementById("passModal").classList.add("hidden"));
+    document.getElementById("passForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!requireAdmin("changer le mot de passe")) return;
+      const a = document.getElementById("newPassInput").value.trim();
+      const b = document.getElementById("confirmPassInput").value.trim();
+      const err = document.getElementById("passError");
+      if (a !== b) { err.textContent = "Les mots de passe ne correspondent pas."; err.classList.remove("hidden"); return; }
+      localStorage.setItem(PASS_KEY, a);
+      document.getElementById("passModal").classList.add("hidden");
+      showToast("Mot de passe mis à jour.");
+    });
+
+    document.getElementById("closeAdminSlotsBtn").addEventListener("click", () => document.getElementById("adminSlotsModal").classList.add("hidden"));
+    document.getElementById("backSlotsGridBtn").addEventListener("click", showSlotsGrid);
+
+    document.getElementById("slotFileInput").addEventListener("change", async (e) => {
+      if (!requireAdmin("importer une photo")) { e.target.value = ""; return; }
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        setSaveIndicator("busy", "Compression photo...");
+        pendingImageData = await compressCanvas(file);
+        const img = document.getElementById("slotPreviewImg");
+        img.src = pendingImageData;
+        img.classList.remove("hidden");
+        document.getElementById("slotPreviewEmpty").classList.add("hidden");
+        setSaveIndicator("ok", "Photo prête");
+      } catch (_) {
+        setSaveIndicator("err", "Erreur de lecture");
+      }
+    });
+
+    document.getElementById("slotEditorForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!requireAdmin("enregistrer")) return;
+      if (!pendingImageData) { showToast("Importez une photo avant d'enregistrer.", true); return; }
+      setSaveIndicator("busy", `Sauvegarde #${editingSlot}...`);
+      const entry = {
+        slot: editingSlot,
+        title: document.getElementById("slotTitleField").value.trim(),
+        category: document.getElementById("slotCatField").value,
+        price: Number(document.getElementById("slotPriceField").value),
+        length: document.getElementById("slotLengthField").value,
+        description: document.getElementById("slotDescField").value.trim(),
+        image: pendingImageData,
+        updatedAt: Math.floor(Date.now() / 1000),
+      };
+      slots[editingSlot] = entry;
+      saveSlots(editingSlot, entry);
+      renderCatalog();
+      showSlotsGrid();
+      showToast(`Emplacement #${editingSlot} enregistré.`);
+    });
+
+    document.getElementById("clearSlotBtn").addEventListener("click", () => {
+      if (!requireAdmin("vider l'espace")) return;
+      delete slots[editingSlot];
+      saveSlots(editingSlot, null);
+      renderCatalog();
+      showSlotsGrid();
+      showToast(`Emplacement #${editingSlot} vidé.`);
+    });
+
+    applyStaticWaLinks();
+    syncAdminState();
+    renderCatalog();
+    renderCart();
+    initFirestore();
+  </script>
+</body>
+</html>
